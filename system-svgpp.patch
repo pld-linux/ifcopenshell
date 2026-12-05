@@ -1,0 +1,14 @@
+Let the svgpp include directory be set from the command line, to build
+against system svgpp instead of the git submodule.
+
+--- IfcOpenShell-ifcopenshell-python-0.9.0post1.orig/src/svgfill/CMakeLists.txt	2026-12-04 07:41:25.016666666 +0100
++++ IfcOpenShell-ifcopenshell-python-0.9.0post1/src/svgfill/CMakeLists.txt	2026-12-04 07:41:25.021348473 +0100
+@@ -35,7 +35,7 @@
+ 
+ find_package(CGAL ${CGAL_MIN_VERSION} REQUIRED)
+ 
+-set(SVGPP_INCLUDE "${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/svgpp/include")
++set(SVGPP_INCLUDE "${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/svgpp/include" CACHE PATH "svgpp include directory")
+ if(NOT EXISTS ${SVGPP_INCLUDE})
+     message(
+         FATAL_ERROR
