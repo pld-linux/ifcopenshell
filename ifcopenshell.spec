@@ -7,13 +7,14 @@ Summary:	Open source IFC library and geometry engine
 Summary(pl.UTF-8):	Otwarta biblioteka i silnik geometryczny dla formatu IFC
 Name:		ifcopenshell
 Version:	0.9.0.post1
-Release:	1
+Release:	2
 License:	LGPL v3+
 Group:		Applications/Engineering
 #Source0Download: https://github.com/IfcOpenShell/IfcOpenShell/releases
 Source0:	https://github.com/IfcOpenShell/IfcOpenShell/archive/ifcopenshell-python-%{tagver}/%{name}-%{tagver}.tar.gz
 # Source0-md5:	64f7ce6fedcbd196999332617f2ecc63
 Patch0:		system-svgpp.patch
+Patch1:		rocksdb-32bit.patch
 URL:		https://ifcopenshell.org/
 BuildRequires:	CGAL-devel >= 5.6.2
 # earlier CMake configs require TKIVtk* from OpenCASCADE-vtk-devel
@@ -106,6 +107,7 @@ IfcOpenShell.
 %prep
 %setup -q -n IfcOpenShell-ifcopenshell-python-%{tagver}
 %patch -P0 -p1
+%patch -P1 -p1
 
 # set by upstream release tooling (src/ifcopenshell-python/Makefile)
 %{__sed} -i -e 's/version = "0.0.0"/version = "%{version}"/' src/ifcopenshell-python/ifcopenshell/__init__.py
