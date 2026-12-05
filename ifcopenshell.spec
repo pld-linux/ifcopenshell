@@ -7,7 +7,7 @@ Summary:	Open source IFC library and geometry engine
 Summary(pl.UTF-8):	Otwarta biblioteka i silnik geometryczny dla formatu IFC
 Name:		ifcopenshell
 Version:	0.9.0.post1
-Release:	2
+Release:	3
 License:	LGPL v3+
 Group:		Applications/Engineering
 #Source0Download: https://github.com/IfcOpenShell/IfcOpenShell/releases
@@ -113,6 +113,10 @@ IfcOpenShell.
 %{__sed} -i -e 's/version = "0.0.0"/version = "%{version}"/' src/ifcopenshell-python/ifcopenshell/__init__.py
 
 %build
+%ifarch %{ix86} x32
+# with default settings g++ runs out of memory on CGAL sources on 32-bit x86
+CXXFLAGS="%{rpmcxxflags} --param ggc-min-expand=20 --param ggc-min-heapsize=65536"
+%endif
 %cmake -S cmake -B build \
 	-DBUILD_CONVERT=ON \
 	-DBUILD_EXAMPLES=OFF \
